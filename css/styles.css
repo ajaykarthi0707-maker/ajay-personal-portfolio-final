@@ -66,6 +66,7 @@ img { max-width: 100%; display: block; }
 .nav__brand { font-family: var(--font-head); font-weight: 700; font-size: 1.25rem; color: var(--text); letter-spacing: .02em; }
 .nav__brand:hover { text-decoration: none; }
 .nav__brand span { color: var(--accent); }
+.nav__brand .nav__name { color: var(--text); font-size: 1rem; font-weight: 600; margin-left: .75rem; padding-left: .75rem; border-left: 1px solid var(--border); }
 .nav__menu { display: flex; align-items: center; gap: 1.6rem; }
 .nav__menu a {
   color: var(--muted); font-size: .9rem; font-weight: 500;
