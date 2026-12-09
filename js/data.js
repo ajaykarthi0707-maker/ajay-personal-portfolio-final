@@ -7,9 +7,6 @@ const PORTFOLIO = {
   // Path to a profile photo, e.g. "assets/profile.jpg". Empty = no photo shown.
   photo: "assets/profile.jpg",
 
-  // Access key from https://web3forms.com (free). Empty = the contact form
-  // opens the visitor's email app instead of sending directly.
-  web3formsKey: "",
 
   skills: [
     { category: "Programming Languages", items: ["Python", "Java"] },
@@ -59,7 +56,7 @@ const PORTFOLIO = {
     {
       category: "Sport",
       title: "A passion since childhood",
-      detail: "I have been passionate about skating since childhood and have also been actively involved in inline hockey. These experiences have helped me develop strong discipline, teamwork, leadership, perseverance and a competitive mindset."
+      detail: "Sports has been an integral part of my life since childhood, especially skating and inline hockey. My journey in sports has strengthened my determination, leadership, team spirit and ability to face challenges with confidence."
     }
   ]
 };

@@ -3,7 +3,6 @@
 
   document.documentElement.classList.add("js");
 
-  const EMAIL = "ajaykarthi7848@gmail.com";
   const data = window.PORTFOLIO || (typeof PORTFOLIO !== "undefined" ? PORTFOLIO : {});
   const $ = (id) => document.getElementById(id);
 
@@ -20,9 +19,13 @@
       ? `<h4>${title}</h4><ul>${items.filter(Boolean).map((i) => `<li>${esc(i)}</li>`).join("")}</ul>`
       : "";
 
-  /* Fill a section's container, or hide the whole section and its nav link when empty. */
-  function render(sectionId, containerId, items, template) {
+  /* Fill a section. When empty: show emptyText if given, otherwise hide the section and its nav link. */
+  function render(sectionId, containerId, items, template, emptyText) {
     const section = $(sectionId);
+    if (!items.length && emptyText) {
+      $(containerId).outerHTML = `<p class="empty-note reveal">${esc(emptyText)}</p>`;
+      return;
+    }
     if (!items.length) {
       section.hidden = true;
       document.querySelectorAll(`.nav__menu a[href="#${sectionId}"]`).forEach((a) => a.remove());
@@ -64,7 +67,8 @@
         ${c.issuer ? `<p>${esc(c.issuer)}</p>` : ""}
         ${c.verifyUrl ? `<p>${link(c.verifyUrl, "Verify certificate")}</p>` : ""}
         ${c.qr ? `<img class="cert__qr" src="${esc(c.qr)}" alt="QR code to verify ${esc(c.name)}" loading="lazy">` : ""}
-      </article>`);
+      </article>`,
+    "Certificates will be added later on.");
 
   render("experience", "experienceList",
     (data.experience || []).filter((e) => e.company && e.role),
@@ -75,7 +79,8 @@
         <p class="timeline__org">${esc(e.company)}${e.domain ? ` &middot; ${esc(e.domain)}` : ""}</p>
         ${list("Responsibilities", e.responsibilities)}
         ${list("Key learnings", e.learnings)}
-      </li>`);
+      </li>`,
+    "Internships will be added later on.");
 
   render("achievements", "achievementsGrid",
     (data.achievements || []).filter((a) => a.title),
@@ -130,66 +135,4 @@
     document.querySelectorAll(".reveal").forEach((el) => el.classList.add("is-visible"));
   }
 
-  /* ---------- Contact form ---------- */
-  const form = $("contactForm");
-  const status = $("formStatus");
-  const submit = $("formSubmit");
-
-  function setStatus(message, type) {
-    status.textContent = message;
-    status.className = "form__status" + (type ? ` is-${type}` : "");
-  }
-
-  form.addEventListener("submit", async (e) => {
-    e.preventDefault();
-    const fields = [form.elements.name, form.elements.email, form.elements.message];
-    let firstInvalid = null;
-    fields.forEach((field) => {
-      const ok = field.value.trim() !== "" && field.checkValidity();
-      field.classList.toggle("is-invalid", !ok);
-      field.setAttribute("aria-invalid", String(!ok));
-      if (!ok && !firstInvalid) firstInvalid = field;
-    });
-    if (firstInvalid) {
-      setStatus("Please fill in your name, a valid email and a message.", "error");
-      firstInvalid.focus();
-      return;
-    }
-    if (form.elements.botcheck.checked) return;
-
-    const name = form.elements.name.value.trim();
-    const email = form.elements.email.value.trim();
-    const message = form.elements.message.value.trim();
-
-    // Without a Web3Forms key, hand the message to the visitor's email app.
-    if (!data.web3formsKey) {
-      const subject = encodeURIComponent(`Portfolio enquiry from ${name}`);
-      const body = encodeURIComponent(`${message}\n\n${name}\n${email}`);
-      window.location.href = `mailto:${EMAIL}?subject=${subject}&body=${body}`;
-      setStatus("Your email app should open with the message ready to send.", "success");
-      return;
-    }
-
-    submit.disabled = true;
-    setStatus("Sending...");
-    try {
-      const response = await fetch("https://api.web3forms.com/submit", {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({
-          access_key: data.web3formsKey,
-          subject: `Portfolio enquiry from ${name}`,
-          name, email, message
-        })
-      });
-      const result = await response.json();
-      if (!response.ok || !result.success) throw new Error(result.message || "Request failed");
-      form.reset();
-      setStatus("Thank you. Your message has been sent.", "success");
-    } catch (err) {
-      setStatus(`The message could not be sent. Please email ${EMAIL} directly.`, "error");
-    } finally {
-      submit.disabled = false;
-    }
-  });
 })();
