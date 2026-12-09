@@ -45,8 +45,8 @@ const PORTFOLIO = {
   achievements: [
     {
       category: "Inline Hockey",
-      title: "State and district medals, national participation",
-      detail: "Won gold and silver medals at state and district level and participated at the national level."
+      title: "State medals, national participation",
+      detail: "Won gold and silver medals at state level and participated at the national level."
     },
     {
       category: "Skating",
