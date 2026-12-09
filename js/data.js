@@ -5,7 +5,7 @@
  */
 const PORTFOLIO = {
   // Path to a profile photo, e.g. "assets/profile.jpg". Empty = no photo shown.
-  photo: "",
+  photo: "assets/profile.jpg",
 
   // Access key from https://web3forms.com (free). Empty = the contact form
   // opens the visitor's email app instead of sending directly.
@@ -48,18 +48,18 @@ const PORTFOLIO = {
   achievements: [
     {
       category: "Inline Hockey",
-      title: "National-level participation",
-      detail: "Participated in inline hockey at the national level."
+      title: "State and district medals, national participation",
+      detail: "Won gold and silver medals at state and district level and participated at the national level."
     },
     {
-      category: "Skating and Inline Hockey",
-      title: "State and district medals",
-      detail: "Won medals at state and district level competitions in skating and inline hockey."
+      category: "Skating",
+      title: "District and state medals",
+      detail: "Won gold, silver and bronze medals at district and state level."
     },
     {
       category: "Sport",
-      title: "Competing since childhood",
-      detail: "Years of training and competition have built lasting discipline and teamwork."
+      title: "A passion since childhood",
+      detail: "I have been passionate about skating since childhood and have also been actively involved in inline hockey. These experiences have helped me develop strong discipline, teamwork, leadership, perseverance and a competitive mindset."
     }
   ]
 };
